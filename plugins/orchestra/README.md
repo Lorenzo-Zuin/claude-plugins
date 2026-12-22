@@ -1,10 +1,10 @@
 # orchestra
 
-Skill e agenti di Claude Code per lavorare con una sessione principale che pianifica, delega e revisiona, mentre la lettura, la scrittura e l'esecuzione le fanno i subagent. I file letti dal modello sono in inglese (costano meno token); questa guida è in italiano.
+Skill e agenti di Claude Code per lavorare con una sessione principale che pianifica, delega e revisiona. Ai subagent vanno i pezzi di lavoro che stanno in piedi da soli e ripagano la lettura iniziale; il resto lo fa la sessione. I file letti dal modello sono in inglese (costano meno token); questa guida è in italiano.
 
 | File | Ruolo | Modello |
 |---|---|---|
-| `skills/orchestra/SKILL.md` | regole della sessione principale, si avvia con `/orchestra:orchestra <task>`; i dettagli sono in `references/` (brief e premise, revisione e giri, registro, sezioni del progetto) | quello della sessione |
+| `skills/orchestra/SKILL.md` | regole della sessione principale, si avvia con `/orchestra:orchestra <task>`, o la avvia `flow` alla phase P4; i dettagli sono in `references/` (brief e premise, revisione e giri, registro, sezioni del progetto) | quello della sessione |
 | `agents/explore.md` | trova e descrive il codice, non giudica; nella mappa di un'area elenca anche le closed list e i test | Haiku |
 | `agents/implementer.md` | prima conferma o smentisce le premise del brief, poi scrive il codice; rapporto in file con lo stato in testa (`DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT`, `BLOCKED`); ha lo strumento `Skill` | Opus, effort medio |
 | `agents/implementer-high.md` | copia di `implementer` con effort alto, primo gradino quando l'effort medio si blocca | Opus, effort alto |
@@ -12,7 +12,7 @@ Skill e agenti di Claude Code per lavorare con una sessione principale che piani
 | `agents/verifier.md` | il controllo mirato del progetto, se lo dichiara, altrimenti lint, tipi, test; tre esiti: OK, FALLITO, NON ESEGUIBILE | Haiku |
 | `agents/reviewer.md` | revisione in sola lettura in cerca di difetti veri; prima legge le regole di `.claude/rules/` delle aree del diff; grado di certezza per finding; due verdetti, aderenza al plan e qualità | Fable (Opus senza Fable) |
 
-`implementer-high` e `implementer-xhigh` esistono perché l'effort non si può cambiare all'invocazione. Criteri, dalle indicazioni di Anthropic: effort medio per il lavoro quotidiano ben delimitato; ogni brief dà all'agente il modo di controllare il proprio lavoro; quando l'effort medio si blocca si sale ad alto, e la sessione principale lo cambia fra un compito e l'altro, perché il cambio può costare una scrittura della cache; ricerche e lettura dei log su Sonnet o Haiku, modifiche al codice su Opus.
+`implementer-high` e `implementer-xhigh` sono agenti separati, così il registro dice quale gradino ha lavorato. Criteri, dalle indicazioni di Anthropic: effort medio per il lavoro quotidiano ben delimitato; ogni brief dà all'agente il modo di controllare il proprio lavoro; quando l'effort medio si blocca si sale ad alto, e la sessione principale lo cambia fra un compito e l'altro, perché il cambio può costare una scrittura della cache; ricerche e lettura dei log su Sonnet o Haiku, modifiche al codice su Opus.
 
 Il messaggio finale segue la forma del plugin [`recap`](../recap/README.md), se è installato; senza, è un riassunto di tre righe: che cosa devi fare o decidere, che cosa resta non verificato, che cosa è stato fatto.
 

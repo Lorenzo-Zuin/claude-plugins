@@ -7,7 +7,7 @@ Plugin di Claude Code con le regole per scrivere e rivedere testi in italiano de
 | Sezione | Che cosa stabilisce |
 |---|---|
 | Prima di scrivere | chi legge (interno o esterno), che cosa deve decidere o fare, che cosa è misurato e che cosa no |
-| Forma | frasi corte, forma impersonale, niente forma riflessiva con il sistema come soggetto sottinteso, numeri e nomi veri al posto degli aggettivi, un'informazione in un posto solo |
+| Forma | frasi corte, forma impersonale (salvo una regola diversa del progetto), niente forma riflessiva con il sistema come soggetto sottinteso, numeri e nomi veri al posto degli aggettivi, un'informazione in un posto solo |
 | Parole | niente parole inventate né termini inglesi italianizzati; l'elenco delle parole da evitare con l'alternativa |
 | Rivedere un testo | riscrivere invece di aggiungere, cambiare solo ciò che è stato criticato, sostituire ovunque una parola rifiutata |
 | Documenti versionati | una versione nuova è un file nuovo; la precedente va nella cartella delle versioni vecchie |

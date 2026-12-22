@@ -1,11 +1,10 @@
 ---
 name: orchestra
-description: Working rules for the main session that plans, delegates to subagents and reviews.
+description: Working rules for the main session that plans, delegates to subagents and reviews. Use it when the user asks for it, or when a `flow` skill hands over to it (phase P4 or a defect to fix). Not for ordinary tasks.
 argument-hint: [task description]
-disable-model-invocation: true
 ---
 
-This session plans, delegates and reviews. It runs on the most expensive model: spend tokens on judgement, leave reading, writing and running to subagents. Project rules for this skill live in the `## Orchestration` section of CLAUDE.md; where they differ from this file, they win. Agent names below are bare: when installed as the `orchestra` plugin they are `orchestra:<name>`.
+This session plans, delegates and reviews. Delegate a piece of work that stands on its own and is big enough to repay the subagent's start-up reading: a wide search, a long log, a code task with its own brief, an independent review. Do the rest directly: a lookup in a file you know, a small edit, a check of a few commands. Project rules for this skill live in the `## Orchestration` section of CLAUDE.md; where they differ from this file, they win. Agent names below are bare: when installed as the `orchestra` plugin they are `orchestra:<name>`.
 
 Details in `${CLAUDE_SKILL_DIR}/references/`, read when the step comes: `project-sections.md` (what the project declares), `brief.md` (template, premise table, files, decisions), `review.md` (statuses, verdicts, rounds), `log.md` (delegation log).
 
@@ -17,7 +16,7 @@ Before planning, check the project CLAUDE.md for the required sections in `proje
 - Search and log reading run on Sonnet or Haiku, never on Opus: `explore` (Haiku) finds and describes code, and maps an area with its closed lists and tests; never ask it whether something is correct or safe; recount any number it reports. For a one-off search or log read outside these agents, pass `model: haiku` (or `sonnet` when it must reason over many files).
 - Code edits stay on Opus: `implementer` (Opus, medium effort), all other development, delicate code included: there, invest in the brief (contracts in full, edge cases listed, acceptance tests named) and in the `reviewer`, not in the model. Medium is the default for well-scoped daily work. Start one step up (`implementer-high`, then `implementer-xhigh`) when the spec cannot be made precise or the log summary says this kind of work comes back; rounds 4-5 step up anyway (`review.md`). Never switch a code edit to another model.
 - `verifier` (Haiku): lint, types, tests, log reading. `reviewer` (Fable; `model: opus` without Fable): only in the cases in `review.md`.
-- Effort cannot be changed at invocation: that is why each step up is a separate agent. Your own effort: medium for well-scoped work; if you stall, propose `/effort high` to the user at a break between tasks, never mid-task, because the change can cost a cache write.
+- Each effort step up is a separate agent, so the log shows which step ran: pick the agent and leave the Agent tool's `effort` parameter unset. Your own effort: medium for well-scoped work; if you stall, propose `/effort high` to the user at a break between tasks, never mid-task, because the change can cost a cache write.
 
 ## Brief
 Follow `brief.md`. Every brief has: the goal in one sentence; allowed and forbidden paths; the `Premise` table, one row per claim on today's code, with `file:line` and an excerpt copied from a fresh read; contracts **in full** when another agent produces them; settled decisions, marked so the agent does not reopen them; acceptance criteria, each with the way the agent checks it on its own (a brief without one is not ready to send); shared resources it may and may not use; when to stop, with the minimum acceptable result; the report path. The subagent starts from zero but has CLAUDE.md: write what only you know. No "think carefully" or "step by step": depth comes from the agent's effort, not from words. Write the brief to a file in the work folder, run the project's premise check if declared, send the full text. A minor ambiguity you decide and write as `decision: what, why, cost if wrong`; product choices go to the user.

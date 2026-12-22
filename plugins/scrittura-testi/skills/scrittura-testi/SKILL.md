@@ -7,6 +7,8 @@ description: Linee guida per scrivere o rivedere testi in italiano — documenti
 
 Chi legge è una persona competente con poco tempo. Il testo dice che cosa è, che cosa succede e che cosa deve fare chi legge. Niente altro.
 
+Dove `CLAUDE.md` o un documento del progetto dicono altro, vincono loro.
+
 ## Prima di scrivere
 
 - **Chi legge.** Interno (sviluppo, chi conosce il prodotto) o esterno (cliente, fornitore, chi conosce solo ciò che vede). Il testo per l'esterno non contiene nomi di componenti interni, nomi di tabelle, funzioni, parametri, sigle di documenti interni, né funzioni che il lettore non ha ancora visto.
@@ -16,7 +18,7 @@ Chi legge è una persona competente con poco tempo. Il testo dice che cosa è, c
 ## Forma
 
 - Frasi corte, una idea per frase, verbi normali. Niente tono commerciale, niente entusiasmo, niente punti esclamativi, niente emoji, niente linguaggio aulico.
-- Impersonale: «non si può cambiare». Il prodotto non dà del tu.
+- Impersonale: «non si può cambiare». Il prodotto non dà del tu, salvo una regola diversa del progetto.
 - Mai la forma riflessiva con il sistema come soggetto sottinteso: «una segnalazione già inviata non si ritira», «il periodo non si ricalcola da solo», «si riallineano da soli». O si dice chi fa che cosa («nessuno ricalcola il periodo chiuso»), o la frase si toglie.
 - Concreto: numeri e nomi veri al posto degli aggettivi. «Indietro di due giorni», non «leggermente indietro».
 - Un confronto dice la direzione («più basse», «in linea», «più alte»), non il rapporto fra due grandezze che il lettore deve calcolare: no «il 78 % di ottobre». Una percentuale va bene quando dice una parte del tutto: «il 61 % delle spese è per Casa».

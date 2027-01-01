@@ -1,0 +1,15 @@
+{
+  "name": "performance-optimization",
+  "description": "Finds, measures and fixes slowness in any project (app, web, API, database, jobs): baseline, causes to look for in each layer, ranked findings, fixes with the same results, before and after.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Lorenzo Zuin"
+  },
+  "keywords": [
+    "performance",
+    "profiling",
+    "database",
+    "bundle",
+    "load-testing"
+  ]
+}

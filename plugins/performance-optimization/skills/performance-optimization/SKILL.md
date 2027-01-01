@@ -43,6 +43,7 @@ Measure before touching the code, and keep the scripts: the "after" must use the
 - Nothing else may run on the machine: a parallel build spoils the numbers.
 - Record conditions: device, network, data, commit, cold or warm cache.
 - Emulators, throttled browsers and cloud containers are good for ratios, not for absolute times.
+- Measure as an ordinary user. An administrator, a brand-new account or a pending notice can take a slower path that most people never see. Measure the special cases separately, such as the first start with an expired session.
 - Try a slow network too. Fixes that remove round trips show little on a local one.
 - Make the test server behave like the real one (HTTP version, compression, cache headers). An HTTP/1.1 test server penalizes many small files that HTTP/2 handles well.
 - Measure up to **what the user sees**, not to the first internal marker. In one case the first render was logged at 0.7 s while a video showed the screen at about 4 s. Check also what your tool adds: screen recording slows an emulator down.

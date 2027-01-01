@@ -4,8 +4,8 @@
     "name": "Lorenzo Zuin"
   },
   "metadata": {
-    "description": "Plugin di Claude Code di Lorenzo Zuin: audit-fix, flow, orchestra, plancia, recap, scrittura-testi e lo spazio per le skill dei progetti.",
-    "version": "1.5.0"
+    "description": "Plugin di Claude Code di Lorenzo Zuin: audit-fix, flow, orchestra, performance-optimization, plancia, recap, scrittura-testi e lo spazio per le skill dei progetti.",
+    "version": "1.6.0"
   },
   "plugins": [
     {
@@ -25,6 +25,12 @@
       "source": "./plugins/orchestra",
       "description": "La sessione principale pianifica, delega ai subagent (explore, implementer, verifier, reviewer) e rivede; tiene un registro delle deleghe per progetto.",
       "version": "1.4.0"
+    },
+    {
+      "name": "performance-optimization",
+      "source": "./plugins/performance-optimization",
+      "description": "Trova, misura e corregge la lentezza in qualsiasi progetto (app, web, API, database, lavori programmati): misura di partenza, cause da cercare in ogni parte, report ordinato, correzioni con gli stessi risultati, confronto prima e dopo.",
+      "version": "1.0.0"
     },
     {
       "name": "plancia",

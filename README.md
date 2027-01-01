@@ -1,12 +1,13 @@
 # Plugin di Claude Code
 
-Marketplace di plugin di Claude Code: un repository GitHub che Claude Code legge per installare plugin. Contiene `audit-fix`, `flow`, `orchestra`, `plancia`, `recap` e `scrittura-testi`.
+Marketplace di plugin di Claude Code: un repository GitHub che Claude Code legge per installare plugin. Contiene `audit-fix`, `flow`, `orchestra`, `performance-optimization`, `plancia`, `recap` e `scrittura-testi`.
 
 | Plugin | Che cosa fa | Comando |
 |---|---|---|
 | [audit-fix](plugins/audit-fix/README.md) | lavora un rapporto di audit automatico (versioni, sicurezza, fornitori): verifica alla fonte, corregge nel repository, consegna i passi a mano e le migliorie per chi ha scritto il rapporto | `/audit-fix:audit-fix <issue>` |
 | [flow](plugins/flow/README.md) | il development flow una phase alla volta: la phase dopo o la prossima issue autorizzata, triage (P0), spec con completeness matrix (P1), technical plan con premise controllate (P2), mockup giudicati dall'agente `ux-critic` (P3), QA automatico (P5), prove sul dispositivo con l'agente `device-tester` e il bench lock (P5), handoff con la PR (P6) | `/flow:next`, `/flow:work`, `/flow:spec`, `/flow:plan`, `/flow:mockup`, `/flow:qa`, `/flow:bench`, `/flow:handoff` |
 | [orchestra](plugins/orchestra/README.md) | la sessione principale pianifica, delega ai subagent e rivede; registro delle deleghe per progetto | `/orchestra:orchestra <compito>` |
+| [performance-optimization](plugins/performance-optimization/README.md) | trova, misura e corregge la lentezza in qualsiasi progetto: misura di partenza, cause da cercare in database, rete, avvio, interfaccia, code e carico, report ordinato, confronto prima e dopo | da sola, oppure `/performance-optimization:performance-optimization` |
 | [plancia](plugins/plancia/README.md) | pannello e banda: consumo e limiti, sessioni attive con il loro stato, diario tra sessioni, todo e prompt riusabili, conferme sui comandi rischiosi | `/plancia`, `/todo`, `/oggi`, `/riprendi` |
 | [recap](plugins/recap/README.md) | dà una forma fissa al messaggio finale di ogni lavoro: le domande con le risposte pronte, i tuoi passi con i comandi, che cosa manca e chi lo fa, che cosa devi solo sapere, il fatto in una riga; ogni informazione in un posto solo; il prompt per continuare solo se lo chiedi | da sola, oppure `/recap:recap` |
 | [scrittura-testi](plugins/scrittura-testi/README.md) | le regole per scrivere e rivedere testi in italiano destinati a una persona: chi legge, forma, parole da evitare, revisione, documenti versionati, rendiconti | da sola, oppure `/scrittura-testi:scrittura-testi` |
@@ -31,6 +32,10 @@ plugins/
     .claude-plugin/plugin.json
     skills/orchestra/SKILL.md       le regole della sessione principale
     agents/                         explore, implementer (tre livelli), verifier, reviewer
+    README.md
+  performance-optimization/
+    .claude-plugin/plugin.json
+    skills/performance-optimization/SKILL.md   il metodo e le cause da cercare
     README.md
   plancia/
     .claude-plugin/plugin.json
@@ -59,6 +64,7 @@ claude plugin marketplace add <utente>/<repository>
 claude plugin install audit-fix@lorenzo-plugins
 claude plugin install flow@lorenzo-plugins
 claude plugin install orchestra@lorenzo-plugins
+claude plugin install performance-optimization@lorenzo-plugins
 claude plugin install plancia@lorenzo-plugins
 claude plugin install recap@lorenzo-plugins
 claude plugin install scrittura-testi@lorenzo-plugins
@@ -79,6 +85,7 @@ Nel `.claude/settings.json` del progetto:
     "audit-fix@lorenzo-plugins": true,
     "flow@lorenzo-plugins": true,
     "orchestra@lorenzo-plugins": true,
+    "performance-optimization@lorenzo-plugins": true,
     "plancia@lorenzo-plugins": true,
     "recap@lorenzo-plugins": true,
     "scrittura-testi@lorenzo-plugins": true
@@ -122,6 +129,6 @@ Una skill entra in un marketplace solo dentro un plugin:
      ```powershell
      git pull ; Remove-Item $env:TEMP\<nome>.zip -ErrorAction SilentlyContinue ; tar.exe -a -cf $env:TEMP\<nome>.zip -C plugins\<nome> .claude-plugin agents skills README.md
      ```
-     Le voci dopo `-C plugins\<nome>` sono le cartelle e i file al primo livello del plugin: `.claude-plugin/plugin.json` deve stare alla radice dello zip. Un plugin con altre voci al primo livello le aggiunge all'elenco, e uno senza `agents` la toglie: per `recap` sono `.claude-plugin hooks skills README.md`, per `flow` `.claude-plugin agents references skills README.md`.
+     Le voci dopo `-C plugins\<nome>` sono le cartelle e i file al primo livello del plugin: `.claude-plugin/plugin.json` deve stare alla radice dello zip. Un plugin con altre voci al primo livello le aggiunge all'elenco, e uno senza `agents` la toglie: per `performance-optimization` sono `.claude-plugin skills README.md`, per `recap` `.claude-plugin hooks skills README.md`, per `flow` `.claude-plugin agents references skills README.md`.
   2. Prima di caricarlo, `tar.exe -tf $env:TEMP\<nome>.zip`: ogni riga usa `/` (per esempio `agents/implementer.md`).
   3. Controllo in una sessione cloud **nuova** (una sessione aperta tiene la copia presa all'avvio): `claude plugin list` dice `<nome>@synced` con la versione nuova.
